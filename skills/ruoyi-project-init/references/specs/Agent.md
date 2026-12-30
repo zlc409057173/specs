@@ -73,6 +73,8 @@
 │   └── Agent.md
 ├── review/                       # 代码评审（CR）清单
 │   └── Agent.md
+├── ai/                           # AI 协作规范
+│   └── Agent.md
 ├── deploy/                       # 部署与环境相关文件，与 src/ 同级
 │   ├── Agent.md                  # 发布与部署流程
 │   ├── database/                 # 建表与升级脚本：V1.0__init.sql、V1.1__*.sql
@@ -98,6 +100,7 @@
 | `src/` | 全部代码：若依框架代码 + 框架内新增模块；`Agent.md` 为代码规范正文 | 否 |
 | `git/` | Git 操作规范（`Agent.md`） | 否 |
 | `review/` | 代码评审清单（`Agent.md`） | 否 |
+| `ai/` | AI 协作规范（`Agent.md`） | 否 |
 | `deploy/` | 部署与环境相关文件；`Agent.md` 为发布与部署流程 | 见子目录 |
 | `deploy/database/` | 建表与升级脚本；`Agent.md` 为数据库变更执行规范 | 是（`V{主版本}.{次版本}__描述.sql`） |
 | `deploy/docker/` | 环境搭建用 docker compose yml 等文件 | 否 |
@@ -493,11 +496,12 @@ if __name__ == "__main__":
   - `src/Agent.md`：代码规范（基线条款 + 版本适配表）
   - `git/Agent.md`：Git 操作规范
   - `review/Agent.md`：代码评审（CR）清单
+  - `ai/Agent.md`：AI 协作规范
   - `deploy/Agent.md`：发布与部署流程
   - `deploy/database/Agent.md`：数据库变更执行规范
   - 不并行新建未登记的规范文件。
-- 冲突裁决：目录、命名、文档模板与版本规则以本文档为准；代码级条款以 `src/Agent.md` 为准；一次变更须同时满足两份规范的门槛。
-- 门禁联动：先过第 7 节文档同步门槛，再进入编码、CR 与 CI `mvn test`；完成判定 = 第 7 节清单全过 + `src/Agent.md` 第 8 节质量门禁全过 + `review/Agent.md` CR 清单全过，任一未过不得合并或发布。合并与发布流程按 `git/Agent.md`、`deploy/Agent.md`、`deploy/database/Agent.md` 执行。
+- 冲突裁决：目录、命名、文档模板与版本规则以本文档为准；代码级条款以 `src/Agent.md` 为准；AI 协作行为以 `ai/Agent.md` 为准；一次变更须同时满足相关规范的门槛。
+- 门禁联动：AI 任务先按 `ai/Agent.md` 第 1 节顺序加载规范，再过第 7 节文档同步门槛，然后进入编码、CR 与 CI `mvn test`；完成判定 = 第 7 节清单全过 + `src/Agent.md` 第 8 节质量门禁全过 + `review/Agent.md` CR 清单全过，任一未过不得合并或发布。合并与发布流程按 `git/Agent.md`、`deploy/Agent.md`、`deploy/database/Agent.md` 执行。
 - 执行与校验：文档规范用第 9 节可选 `check_docs.py` 校验命名与编号链；其余专项规范按各自清单人工执行，不扩展自动校验脚本。
 - 变更流程：修改规范须先确认影响范围，同步更新相关规范中的引用、模板、检查清单与校验脚本；按下表登记变更。
 
@@ -512,3 +516,4 @@ if __name__ == "__main__":
 | 2026-12-30 | 各专项规范 | 全文 | 落盘 Git、CR、发布部署、数据库变更 4 份专项规范并联动文档门禁 |
 | 2026-12-30 | `Agent.md` | 第 10 节 | 明确执行与校验分工：仅文档侧可选脚本，专项规范人工 checklist |
 | 2026-12-30 | `deploy/database/Agent.md`、`deploy/Agent.md` | 第 1~3 节 | 明确新增业务表与系统表三层口径；台账仅管 test/prod，dev Docker 空库全量重放 |
+| 2026-12-30 | `ai/Agent.md`、`review/Agent.md`、`Agent.md` | 全文；第 1 节；第 2、10 节 | 落盘 AI 协作规范，CR 阻断项增补 AI 产出专项检查，登记指向与门禁加载顺序 |

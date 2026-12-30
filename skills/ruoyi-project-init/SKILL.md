@@ -1,6 +1,6 @@
 ---
 name: ruoyi-project-init
-description: 按既定规范体系建立若依二次开发项目的目录骨架、6 份 Agent.md 规范文件，并在确定若依版本后执行代码规范定稿、下载对应官方分支至 src/。用于建立/初始化若依项目、按规范建项目、询问若依候选版本或确认若依版本时。未指定版本时仅输出候选版本列表并等待确认；已指定版本时回显版本确认结果并直接执行初始化。
+description: 按既定规范体系建立若依二次开发项目的目录骨架、7 份 Agent.md 规范文件，并在确定若依版本后执行代码规范定稿、下载对应官方分支至 src/。用于建立/初始化若依项目、按规范建项目、询问若依候选版本或确认若依版本时。未指定版本时仅输出候选版本列表并等待确认；已指定版本时回显版本确认结果并直接执行初始化。
 agent_created: true
 ---
 
@@ -71,6 +71,7 @@ agent_created: true
 ├── src/
 ├── git/
 ├── review/
+├── ai/
 └── deploy/
     ├── database/
     ├── docker/
@@ -98,9 +99,9 @@ docs/06_项目管理/01_排期与WBS.md、03_风险与问题清单.md、04_复�
 
 **不预建**：`V1/`、`V2/` 版本目录及 `{功能名}.md` 需求/用例/报告文件、`部署执行记录.md`、`check_docs.py`、`若依基线/` 下的基线文档，均按规范从实际出发。
 
-### 步骤 4｜复制 6 份规范模板
+### 步骤 4｜复制 7 份规范模板
 
-从 `references/specs/` 按相同相对路径复制到目标目录：`Agent.md`、`src/Agent.md`、`git/Agent.md`、`review/Agent.md`、`deploy/Agent.md`、`deploy/database/Agent.md`。复制后逐份核对一致。
+从 `references/specs/` 按相同相对路径复制到目标目录：`Agent.md`、`src/Agent.md`、`git/Agent.md`、`review/Agent.md`、`ai/Agent.md`、`deploy/Agent.md`、`deploy/database/Agent.md`。复制后逐份核对一致。
 
 ### 步骤 5｜执行定稿（仅写 3 处）
 
@@ -131,4 +132,4 @@ docs/06_项目管理/01_排期与WBS.md、03_风险与问题清单.md、04_复�
 
 ## 6. 资源
 
-- `references/specs/`：6 份规范模板原文（对应目标项目内 6 份 `Agent.md` 的相对路径）。
+- `references/specs/`：7 份规范模板原文（对应目标项目内 7 份 `Agent.md` 的相对路径）。
